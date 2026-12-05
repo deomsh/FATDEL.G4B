@@ -72,7 +72,7 @@ Concept of 'Loosely Linked Library' is an idea of Wonko the Sane (Jaclaz)
 More information and download: https://github.com/deomsh/ATTRIBFT.LLL  
 
 ### HISTORY
-Version 0.4.2
+Version 0.4.2  
 NEW: echo for autoswitch to /LFN
 BUGFIX: Error message without /[-]LFN if ATTRIBFT.LLL not exists in same directory
 
