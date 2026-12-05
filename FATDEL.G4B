@@ -1,5 +1,6 @@
 !BAT
-#-#+ FATDEL.G4B v0.4.1 (20250827), by deomsh. Based on copyFF.bat (:cpa & :copyfiles & :sub-dir => originator of call's seems to be Chenall)
+#-#+ FATDEL.G4B v0.4.2 (20261205), by deomsh. Based on copyFF.bat
+#-# (:cpa & :copyfiles & :sub-dir => originator of call's seems to be Chenall)
 if not exist @uefi &; setlocal && set /a version=*0x8278&0xFFFFFFFF > nul &; if %version%>=20170505 && endlocal ! echo Grub4dos version %version% too old, use version 20170505 or later && endlocal && goto :eof
 if "%~1"=="" && call :help "smallhelp" && goto :eof
 setlocal && set *
@@ -41,7 +42,9 @@ if exist file1 && set name1= && set ext1=
 if exist wcx && if not exist wcn && echo Name-part is missing before extension$[0x0]"$[]'%ext1%'$[0x0]" && echo Use FATDEL /? for HELP && echo && set result=0 && goto :eov
 shift
 call :optargs %* &; if %result%==0 && goto :eov
-if not %LFN%==/-LFN &; call Fn.11 "%INSMOD%" "ATTRIBFT.LLL" |; if not exist %batchsrc%ATTRIBFT.LLL && echo ATTRIBFT.LLL not found, mandatory with switch '/LFN' && echo && set result=0 && goto :eov ! delmod -l ATTRIBFT.LLL > nul || insmod %batchsrc%ATTRIBFT.LLL > nul || echo insmod can not load %batchsrc%ATTRIBFT.LLL && echo && set result=0 && goto :eov
+if exist LFN && if not %LFN%==/-LFN &; call Fn.11 "%INSMOD%" "ATTRIBFT.LLL" |; if not exist %batchsrc%ATTRIBFT.LLL && echo ATTRIBFT.LLL not found, mandatory with switch '/LFN' && echo && set result=0 && goto :eov ! delmod -l ATTRIBFT.LLL > nul || insmod %batchsrc%ATTRIBFT.LLL > nul || echo insmod can not load %batchsrc%ATTRIBFT.LLL && echo && set result=0 && goto :eov
+if not exist LFN &; call Fn.11 "%INSMOD%" "ATTRIBFT.LLL" |; if exist %batchsrc%ATTRIBFT.LLL && echo && echo ATTRIBFT.LLL found, auto switch to '/lfn'. Use '/-lfn' if not desired && set LFN=/LFN &; delmod -l ATTRIBFT.LLL > nul || insmod %batchsrc%ATTRIBFT.LLL > nul || echo insmod can not load %batchsrc%ATTRIBFT.LLL && echo && set result=0 && goto :eov
+#BADifLLLnotexist#if not %LFN%==/-LFN &; call Fn.11 "%INSMOD%" "ATTRIBFT.LLL" |; if not exist %batchsrc%ATTRIBFT.LLL && echo ATTRIBFT.LLL not found, mandatory with switch '/LFN' && echo && set result=0 && goto :eov ! delmod -l ATTRIBFT.LLL > nul || insmod %batchsrc%ATTRIBFT.LLL > nul || echo insmod can not load %batchsrc%ATTRIBFT.LLL && echo && set result=0 && goto :eov
 if not %LFN%==/-LFN && delmod -l ATTRIBFT.LLL > nul && set LFN=/LFN
 if %LFN%==/-LFN && set LFN=
 if not exist LFN &; if not /i "%name1:~8,1%"=="" && echo && echo Name in 8+3 filename is too long && echo && set result=0 && goto :eov
@@ -934,7 +937,7 @@ if %~1==smallhelp && echo Example FATDEL.G4B (fd0)/SOMEDIR/ /a:rsh-d /s /r
 if %~1==smallhelp && echo Example FATDEL.G4B "(hd0,0)/Long Directory/" /lfn
 if %~1==smallhelp && echo Example FATDEL.G4B (hd0,0)/Long\ Directory\ with\ \=/ /lfn /s /t && goto :eof
 clear ;; pager on
-echo FATDEL.G4B v0.4.1 (20250827), by deomsh
+echo FATDEL.G4B v0.4.2 (20261205), by deomsh
 echo Function: frontend for Grubutil 'FAT', function 'del'
 echo FATDEL.G4B [--mdbase=sector] DEVICE[/PATH][/FILENAME[.EXT]] switches
 echo FATDEL.G4B /? (this screen) && echo
@@ -962,7 +965,7 @@ echo **  Default verbose del: del and output messages too
 echo 3* Instead of '~' other chars: max full 8.3 filename (with /lfn max 16 chars)
 echo $[]    /[-]y:~ can NOT filter PATH, if wildcard(s) in last directory of PATH
 echo 4* If spaces or '=' on command-line use double quotes or escaped '\ ' or '\='
-echo 4* Switch /LFN is auto-set if ATTRIBFT.LLL is found or loaded already && echo
+echo 4* Switch /lfn is auto-set if ATTRIBFT.LLL is found or loaded already && echo
 echo FAT Directory Parser Switches*: /a:[-]darsh
 echo /a:[-]d[-]a[-]r[-]s[-]h = [not] delete files/directories with attribute(s) *
 echo *  About max 35 000 files and 3 000 subdirectories in one directory
@@ -977,7 +980,9 @@ echo Arguments space-separated! Switches: lower/uppercase free
 echo FAT needed, searched: %^~dp0, (bd), ROOT, or in /, /boot/grub/, /grub/, /g4dll/
 echo File versions: Grubutil FAT >=15/02/2015, Grub4Dos 0.4.6a >=05/05/2017
 echo $[] On FAT32 partition >= 4GB use Grubutil FAT from 2023, april or later
-echo Switch /lfn: Loosely Linked Library ATTRIBFT.LLL, in same folder as FATDEL.G4B
+echo Loosely Linked Library ATTRIBFT.LLL needed to process Long File Names
+echo $[] Switch /LFN: error if ATTRIBFT.LLL not found in same folder as FATDEL.G4B
+echo $[] Switch /-LFN: for SFN only if ATTRIBFT.LLL in same folder as FATDEL.G4B
 echo Grub4dos for UEFI: compatible, but soon 'Out of malloc memory' errors
 echo Found not compatible with Grub4Dos 0.4.5b / Grub4Dos 0.4.5c && echo
 echo Deleting can be stopped by pressing Escape (not on Grub4dos for UEFI)
