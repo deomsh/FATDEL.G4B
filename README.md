@@ -73,8 +73,8 @@ More information and download: https://github.com/deomsh/ATTRIBFT.LLL
 
 ### HISTORY
 Version 0.4.2  
-NEW: echo for autoswitch to /LFN
-BUGFIX: Error message without /[-]LFN if ATTRIBFT.LLL not exists in same directory
+NEW: echo for autoswitch to /LFN  
+BUGFIX: Error message without /[-]LFN if ATTRIBFT.LLL not exists in same directory  
 
 Version 0.4.1  
 BUGFIX: not compatible with partitions >= ~256GB  
