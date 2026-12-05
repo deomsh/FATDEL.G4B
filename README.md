@@ -1,4 +1,4 @@
-## FATDEL.G4B v0.4.1 (20250827)
+## FATDEL.G4B v0.4.2 (20251205)
 
 <pre><code>Function: frontend for Grubutil 'FAT', function 'del'
 FATDEL.G4B [--mdbase=sector] DEVICE[/PATH][/FILENAME[.EXT]] switches
@@ -45,7 +45,9 @@ Arguments space-separated! Switches: lower/uppercase free
 FAT needed, searched: %~dp0, (bd), ROOT, or in /, /boot/grub/, /grub/, /g4dll/
 File versions: Grubutil FAT >=15/02/2015, Grub4Dos 0.4.6a >=05/05/2017
  On FAT32 partition >= 4GB use Grubutil FAT from 2023, april or later
-Switch /lfn: Loosely Linked Library ATTRIBFT.LLL needed, in same folder as FATDEL.G4B
+Loosely Linked Library ATTRIBFT.LLL needed to process Long File Names
+ Switch /LFN: error if ATTRIBFT.LLL not found in same folder as FATDEL.G4B
+ Switch /-LFN: for SFN only if ATTRIBFT.LLL in same folder as FATDEL.G4B
 Grub4dos for UEFI: compatible, but soon 'Out of malloc memory' errors
 Found not compatible with Grub4Dos 0.4.5b / Grub4Dos 0.4.5c
 Deleting can be stopped by pressing Escape (not on Grub4dos for UEFI)
@@ -70,6 +72,10 @@ Concept of 'Loosely Linked Library' is an idea of Wonko the Sane (Jaclaz)
 More information and download: https://github.com/deomsh/ATTRIBFT.LLL  
 
 ### HISTORY
+Version 0.4.2
+NEW: echo for autoswitch to /LFN
+BUGFIX: Error message without /[-]LFN if ATTRIBFT.LLL not exists in same directory
+
 Version 0.4.1  
 BUGFIX: not compatible with partitions >= ~256GB  
 
@@ -93,7 +99,8 @@ Version 0.3
 First published version
 
 ### SCREENSHOTS
-![TEXTSTAT G4B FATDEL G4B version 0 4 1 after cleaning](https://github.com/user-attachments/assets/6fb0b9af-6207-4d0d-ac67-01a57fcb80f8)
+![TEXTSTAT G4B FATDEL G4B version 0 4 2 after cleaning]
+<img width="978" height="509" alt="FATDEL G4B v0 4 2 version and textstat" src="https://github.com/user-attachments/assets/a6420d39-94b7-4e49-88c3-c4d1dd4e03e6" />
 
 Example of trial-deleting all files in a directory with switch /t. Also use of asterisk-wildcard. And confirm-dialog if really deleting all files in a directory  
 
