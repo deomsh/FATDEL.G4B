@@ -1,4 +1,4 @@
-## FATDEL.G4B v0.4.2 (20251205)
+## FATDEL.G4B v0.4.2 (20261205)
 
 <pre><code>Function: frontend for Grubutil 'FAT', function 'del'
 FATDEL.G4B [--mdbase=sector] DEVICE[/PATH][/FILENAME[.EXT]] switches
