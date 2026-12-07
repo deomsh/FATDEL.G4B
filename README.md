@@ -77,7 +77,7 @@ More information and download: https://github.com/deomsh/ATTRIBFT.LLL
 ### HISTORY
 Version 0.4.3  
 HELP: Use of /LFN with ATTRIBFT.LLL suppress echo for autoswitch  
-BUGFIX: Error message with NAME.* or NAME.EX*  
+BUGFIX: Use of NAME.* or NAME.EX* gives error message  
 
 Version 0.4.2  
 NEW: echo for autoswitch to /LFN  
