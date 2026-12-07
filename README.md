@@ -109,41 +109,37 @@ First published version
 ![TEXTSTAT G4B FATDEL G4B version 0 4 2 after cleaning]
 <img width="978" height="509" alt="FATDEL G4B v0 4 2 version and textstat" src="https://github.com/user-attachments/assets/a6420d39-94b7-4e49-88c3-c4d1dd4e03e6" />
 
-Example of trial-deleting all files in a directory with switch /t. Also use of asterisk-wildcard. And confirm-dialog if really deleting all files in a directory  
-
+#### Example of trial-deleting all files in a directory with switch /t. Also use of asterisk-wildcard. And confirm-dialog if really deleting all files in a directory  
 ![FATDEL G4B example of trial deleting directory with switch -t AND use of asterisk-wildcard AND confirm-dialog if really deleting all files in a directory I](https://github.com/user-attachments/assets/a1bd8a7f-9619-4221-8f95-f5268482f9a1)
 
-Example with switch /s to delete all files, in subdirectories too. Showed without and with asterisk wildcards for Name and Extension - with asterisk wildcards target directory remains (trial delete with switch /t)
-
+#### Example with switch /s to delete all files, in subdirectories too. Showed without and with asterisk wildcards for Name and Extension - with asterisk wildcards target directory remains (trial delete with switch /t)
 ![FATDEL G4B trial del with -s, without and with wildcards for name and extension - with target directory remains II](https://github.com/user-attachments/assets/1133f6c2-0352-4e58-a316-eeed692b8f86)
 
-Example of trial del with asterisk wildcard in PATH and use of switch /y:CHARS, without and with switch /s
-
+#### Example of trial del with asterisk wildcard in PATH and use of switch /y:CHARS, without and with switch /s
 ![FATDEL G4B trial del with asterisk wildcards in PATH and use of switch -y and without and with switch -s](https://github.com/user-attachments/assets/96714f94-107f-4822-abe4-c856d15d110b)
 
-Examples of deleting read-only files with dialog or with switch /r. Als showed with attributes in switch /a:sh and /a:r
-
+#### Examples of deleting read-only files with dialog or with switch /r. Als showed with attributes in switch /a:sh and /a:r
 ![FATDEL G4B examples of deleting read-only files with dialog or with switch -r AND with attributes in switch -a=sh and -a=r III](https://github.com/user-attachments/assets/9ea7c3f7-10f5-4567-aae3-b49ef1d6df83)
 
-Example of use of switch /lfn, with trial del /s and /y:sys
-BTW from V0.4 auto-switch /LFN if ATTRIBFT.LLL is found or loaded already
-
+#### Example of use of switch /lfn, with trial del /s and /y:sys
+#### BTW from V0.4 auto-switch /LFN if ATTRIBFT.LLL is found or loaded already
 ![FATDEL G4B trial del with switch -lfn and -s and -y=sys](https://github.com/user-attachments/assets/fd193f3d-e4f9-4f9c-b249-89fe06da5487)
 
-Example of use of switch /lfn with spaces or '=' on command-line (trial del). Watch case of missing extension wildcard in the middle of the print-screen (filesize 0!)
-BTW from V0.4 auto-switch /LFN if ATTRIBFT.LLL is found or loaded already
-
+#### Example of use of switch /lfn with spaces or '=' on command-line (trial del). Watch case of missing extension wildcard in the middle of the print-screen (filesize 0!)
+#### BTW from V0.4 auto-switch /LFN if ATTRIBFT.LLL is found or loaded already
 ![FATDEL G4B use of switch -lfn with spaces or '=' on command-line](https://github.com/user-attachments/assets/7fea6c7c-968b-4b4c-95b4-dec9d063337e)
 
-Speed of del: looptest of deleting 1459 files, without and with switch /lfn (in Windows 10 about 5 seconds)
-BTW from V0.4 auto-switch /LFN if ATTRIBFT.LLL is found or loaded already
-
+#### Speed of del: looptest of deleting 1459 files, without and with switch /lfn (in Windows 10 about 5 seconds)
+#### BTW from V0.4 auto-switch /LFN if ATTRIBFT.LLL is found or loaded already
 ![FATDEL G4B looptest of deleting 1459 files, without and with switch -lfn (in Windows 10 5 seconds)](https://github.com/user-attachments/assets/da1c00a3-bbb7-4183-a174-6ca28ef6af3d)
 
-Example using *-wildcard in last Directory in Path with switch /s to delete subdirectories and trial-DEL with switch /t (auto-switch /LFN if ATTRIBFT.LLL is found or loaded already)
-
+#### Example using *-wildcard in last Directory in Path with switch /s to delete subdirectories and trial-DEL with switch /t (auto-switch /LFN if ATTRIBFT.LLL is found or loaded already)
 ![FATDEL G4B Example with asterisk-wildcard in last dir in path with -t and -s   auto-LFN](https://github.com/user-attachments/assets/7851bbcb-513f-4315-a5e5-3e1d0c4f0b4b)
 
-Example using *-wildcard in Name-part and Extension both in last Directory in Path with switch /s to delete subdirectories and trial-DEL with switch /t (auto-switch /LFN if ATTRIBFT.LLL is found or loaded already). Also showed with switch /-LFN: Long File Names are not deleted (like MS-DOS in real-mode)
+#### Example using *-wildcard in Name-part and Extension both in last Directory in Path with switch /s to delete subdirectories and trial-DEL with switch /t (auto-switch /LFN if ATTRIBFT.LLL is found or loaded already). Also showed with switch /-LFN: Long File Names are not deleted (like MS-DOS in real-mode)
 
 ![FATDEL G4B Example with asterisk-wildcard AND in name-part and in extension-part in last dir in path with -t and -s   auto-LFN AND with --LFN](https://github.com/user-attachments/assets/27edcd65-c23e-46d1-90ab-2d4539de1a25)
+
+#### Example using *-wildcard in Extension only (trial-DEL) and suppression of ATTRIBFT.LLL echo with switch /LFN
+<img width="1360" height="612" alt="FATDEL G4B v0 4 3 Use of NAME   asterisk in EXT and suppression ATTRIBFT LL echo with switch -LFN" src="https://github.com/user-attachments/assets/7aea33df-4f34-471b-a5de-b33c56c70427" />
+
