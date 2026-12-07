@@ -1,5 +1,5 @@
 !BAT
-#-#+ FATDEL.G4B v0.4.2 (20261205), by deomsh. Based on copyFF.bat
+#-#+ FATDEL.G4B v0.4.3 (20261207), by deomsh. Based on copyFF.bat
 #-# (:cpa & :copyfiles & :sub-dir => originator of call's seems to be Chenall)
 if not exist @uefi &; setlocal && set /a version=*0x8278&0xFFFFFFFF > nul &; if %version%>=20170505 && endlocal ! echo Grub4dos version %version% too old, use version 20170505 or later && endlocal && goto :eof
 if "%~1"=="" && call :help "smallhelp" && goto :eof
@@ -39,12 +39,11 @@ if exist wcx && set file=1
 if exist wcx && if exist wcn && if "%name1%"=="*" && if "%ext1%"=="*" && set file=
 if not exist wcn && if not exist wcx && set "file1=%name1%%%ext1%" &; if exist file1 && set file=1
 if exist file1 && set name1= && set ext1=
-if exist wcx && if not exist wcn && echo Name-part is missing before extension$[0x0]"$[]'%ext1%'$[0x0]" && echo Use FATDEL /? for HELP && echo && set result=0 && goto :eov
+if exist wcx && if not exist wcn && if not exist name1 &; if "%ext1%"=="*" && echo Name-part is missing before extension$[0x0]"$[]'.%ext1%'$[0x0]" ! echo Name-part is missing before extension$[0x0]"$[]'%ext1%%*'$[0x0]" &; echo Use FATDEL /? for HELP && echo && set result=0 && goto :eov
 shift
 call :optargs %* &; if %result%==0 && goto :eov
 if exist LFN && if not %LFN%==/-LFN &; call Fn.11 "%INSMOD%" "ATTRIBFT.LLL" |; if not exist %batchsrc%ATTRIBFT.LLL && echo ATTRIBFT.LLL not found, mandatory with switch '/LFN' && echo && set result=0 && goto :eov ! delmod -l ATTRIBFT.LLL > nul || insmod %batchsrc%ATTRIBFT.LLL > nul || echo insmod can not load %batchsrc%ATTRIBFT.LLL && echo && set result=0 && goto :eov
 if not exist LFN &; call Fn.11 "%INSMOD%" "ATTRIBFT.LLL" |; if exist %batchsrc%ATTRIBFT.LLL && echo && echo ATTRIBFT.LLL found, auto switch to '/lfn'. Use '/-lfn' if not desired && set LFN=/LFN &; delmod -l ATTRIBFT.LLL > nul || insmod %batchsrc%ATTRIBFT.LLL > nul || echo insmod can not load %batchsrc%ATTRIBFT.LLL && echo && set result=0 && goto :eov
-#BADifLLLnotexist#if not %LFN%==/-LFN &; call Fn.11 "%INSMOD%" "ATTRIBFT.LLL" |; if not exist %batchsrc%ATTRIBFT.LLL && echo ATTRIBFT.LLL not found, mandatory with switch '/LFN' && echo && set result=0 && goto :eov ! delmod -l ATTRIBFT.LLL > nul || insmod %batchsrc%ATTRIBFT.LLL > nul || echo insmod can not load %batchsrc%ATTRIBFT.LLL && echo && set result=0 && goto :eov
 if not %LFN%==/-LFN && delmod -l ATTRIBFT.LLL > nul && set LFN=/LFN
 if %LFN%==/-LFN && set LFN=
 if not exist LFN &; if not /i "%name1:~8,1%"=="" && echo && echo Name in 8+3 filename is too long && echo && set result=0 && goto :eov
@@ -93,7 +92,6 @@ if not %forbiden:~0,1%==Y && if exist dirname1 &; setlocal && set c=1 &; if "%di
 if not %forbiden:~0,1%==Y && if exist dirext1 &; setlocal && set c=3 &; if "%dirext1:~-1,1%"=="*" && set "dirext1=%dirext1:~0,-1%" ! set "dirext1=%dirext1%" &; if exist dirext1 && call :checkforbiddenchars "%dirext1%" &; endlocal && set forbiden=%forbiden%
 if not %forbiden:~0,1%==Y && if exist x &; setlocal && set c=2 &; if "%x:~1,1%"=="-" && set "x=%x:~4%" ! set "x=%x:~3%" &; call :checkforbiddenchars "%x%" &; endlocal && set forbiden=%forbiden%
 if not %forbiden:~0,1%==Y && if exist y &; setlocal && set c=1 &; if "%y:~1,1%"=="-" && set "y=%y:~4%" ! set "y=%y:~3%" &; call :checkforbiddenchars "%y%" &; endlocal && set forbiden=%forbiden%
-##if exist &; setlocal && set c=.. &; call :checkforbiddenchars "%%" &; endlocal && set forbiden=%forbiden%
 if %forbiden:~0,1%==Y && echo && set result=0 && goto :eov ! set forbiden=
 set "source=%sdev%%%sdir%"
 if exist lfndir && set "lfnsrc=%sdev%%%lfndir%" && set lfndir=
@@ -408,7 +406,7 @@ if exist sfndir && goto :skip
 shift
 ## One more shift if filesize is in KB (if filesize >= 1MB)
 if /i "%~2"=="KB" && shift
-#BAD#if /i "%2:~0,1"=="K" && shift
+#BAD=impossible!#if /i "%2:~0,1"=="K" && shift
 :skip
 ## Shift to first new filedate. After a directory only one shift - no size
 if "%~1"=="" || shift
@@ -521,7 +519,7 @@ set "name1=%name1%" &; set /a name1len=%@retval%
 call if %case% "%^argname:~0,%name1len%%%"=="%name1%" && goto :eof
 set "gotomsg=%message%"
 goto :eof
-#OLDkeepForComparison#
+#OLD:KeepForComparison#
 if exist LFN &; if %case% "%argname:~0,-15%"=="%name1%" && goto :eof
 if exist LFN &; if %case% "%argname:~0,-14%"=="%name1%" && goto :eof
 if exist LFN &; if %case% "%argname:~0,-12%"=="%name1%" && goto :eof
@@ -553,7 +551,7 @@ set "ext1=%ext1%" &; set /a ext1len=%@retval%
 call if %case% "%^argext:~0,%ext1len%%%"=="%ext1%" && goto :eof
 set "gotomsg=%message%"
 goto :eof
-#OLDkeepForComparison#
+#OLD:KeepForComparison#
 if exist LFN &; if %case% "%argext:~0,-5%"=="%ext1%" && goto :eof
 if exist LFN &; if %case% "%argext:~0,-4%"=="%ext1%" && goto :eof
 if %case% "%argext:~0,-3%"=="%ext1%" && goto :eof
@@ -592,7 +590,7 @@ set gotomsg=
 goto :eof
 ::
 #OLD#:tstxname
-## Old version, remain for comparison
+## Old version, keep for comparison
 echo 1 x=%x% y=%y% argname=%argname%
 set gotomsg=
 set "message=%~1"
@@ -667,7 +665,6 @@ goto :eof
 echo -n > (md)%mdmem%+1
 write (md)%mdmem%+1 %cd%\0 > nul
 ## In case of /-y: ('-' NOW possible on first position!) Works on (hd1,0) met /-y:windows, '*' makes no difference; max 8+3 chars (and '.')
-#BAD# In case of /y:- ('-' not possible on first position!) Works on (hd1,0) met /y:-windows, '*' makes no difference; max 8+3 chars (and '.')
 if exist LFN && if %ydirlen%>=17 && set ydir=%ydir:~0,16% && set ydirlen=16
 if not exist LFN && if exist name1 && if %ydirlen%>=9 && set ydir=%ydir:~0,8% && set ydirlen=8
 if not exist LFN && if exist ext1 && if %ydirlen%>=5 && set ydir=%ydir:~0,4% && set ydirlen=4
@@ -937,7 +934,7 @@ if %~1==smallhelp && echo Example FATDEL.G4B (fd0)/SOMEDIR/ /a:rsh-d /s /r
 if %~1==smallhelp && echo Example FATDEL.G4B "(hd0,0)/Long Directory/" /lfn
 if %~1==smallhelp && echo Example FATDEL.G4B (hd0,0)/Long\ Directory\ with\ \=/ /lfn /s /t && goto :eof
 clear ;; pager on
-echo FATDEL.G4B v0.4.2 (20261205), by deomsh
+echo FATDEL.G4B v0.4.3 (20261207), by deomsh
 echo Function: frontend for Grubutil 'FAT', function 'del'
 echo FATDEL.G4B [--mdbase=sector] DEVICE[/PATH][/FILENAME[.EXT]] switches
 echo FATDEL.G4B /? (this screen) && echo
@@ -983,8 +980,9 @@ echo $[] On FAT32 partition >= 4GB use Grubutil FAT from 2023, april or later
 echo Loosely Linked Library ATTRIBFT.LLL needed to process Long File Names
 echo $[] Switch /LFN: error if ATTRIBFT.LLL not found in same folder as FATDEL.G4B
 echo $[] Switch /-LFN: for SFN only if ATTRIBFT.LLL in same folder as FATDEL.G4B
+echo $[] Switch /LFN with ATTRIBFT.LLL will suppress 'ATTRIBFT.LLL found...' message
 echo Grub4dos for UEFI: compatible, but soon 'Out of malloc memory' errors
-echo Found not compatible with Grub4Dos 0.4.5b / Grub4Dos 0.4.5c && echo
+echo Found not compatible with Grub4Dos 0.4.5b / Grub4Dos 0.4.5c
 echo Deleting can be stopped by pressing Escape (not on Grub4dos for UEFI)
 echo More convenient => insmod DEVICE/PATH/FATDEL.G4B DEL (watch loading FAT!) && echo
 echo Example FATDEL.G4B (fd0)/SOMEDIR/
@@ -992,13 +990,15 @@ echo Example FATDEL.G4B (hd0,0)/SUBDIR/ /s
 echo Example FATDEL.G4B (hd0,0)/SUBDIR/*.* /s /t
 echo Example FATDEL.G4B (rd)/SOMEDIR/FILENAME.EXT
 echo Example FATDEL.G4B (fd0)/SOMEDIR/FILE*.EX* /s
+echo Example FATDEL.G4B (hd0,0)/SOMEDIR/FILE.*
+echo Example FATDEL.G4B (hd0,0)/SOMEDIR/*.EXT
 echo Example FATDEL.G4B (fd0)/IO.SYS
 echo Example FATDEL.G4B (fd0)/IO.SYS /r
 echo Example FATDEL.G4B (fd0)/SOMEDIR/ /a:-drsh /s
 echo Example FATDEL.G4B "(hd0,0)/Long Directory/" /lfn
 echo Example FATDEL.G4B (hd0,0)/Long\ Directory\ with\ \=/ /lfn /s /t
 echo Example FATDEL.G4B (fd0)/SOMEDI*/ /s /t
-echo Example FATDEL.G4B (fd0)/SOMEDI*.EX*/ /-LFN /s /t  && echo
+echo Example FATDEL.G4B (fd0)/SOMEDI*.EX*/ /-LFN /s /t
 goto :end
 ::
 :eov
