@@ -106,8 +106,7 @@ Version 0.3
 First published version
 
 ### SCREENSHOTS
-![TEXTSTAT G4B FATDEL G4B version 0 4 2 after cleaning]
-<img width="978" height="509" alt="FATDEL G4B v0 4 2 version and textstat" src="https://github.com/user-attachments/assets/a6420d39-94b7-4e49-88c3-c4d1dd4e03e6" />
+<img width="1091" height="514" alt="FATDEL G4B v0 4 3 version and textstat" src="https://github.com/user-attachments/assets/d8c9ad03-4bd7-4932-be81-59438cb54ee4" />
 
 #### Example of trial-deleting all files in a directory with switch /t. Also use of asterisk-wildcard. And confirm-dialog if really deleting all files in a directory  
 ![FATDEL G4B example of trial deleting directory with switch -t AND use of asterisk-wildcard AND confirm-dialog if really deleting all files in a directory I](https://github.com/user-attachments/assets/a1bd8a7f-9619-4221-8f95-f5268482f9a1)
