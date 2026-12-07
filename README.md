@@ -1,4 +1,4 @@
-## FATDEL.G4B v0.4.2 (20261205)
+## FATDEL.G4B v0.4.3 (20261207)
 
 <pre><code>Function: frontend for Grubutil 'FAT', function 'del'
 FATDEL.G4B [--mdbase=sector] DEVICE[/PATH][/FILENAME[.EXT]] switches
@@ -48,6 +48,7 @@ File versions: Grubutil FAT >=15/02/2015, Grub4Dos 0.4.6a >=05/05/2017
 Loosely Linked Library ATTRIBFT.LLL needed to process Long File Names
  Switch /LFN: error if ATTRIBFT.LLL not found in same folder as FATDEL.G4B
  Switch /-LFN: for SFN only if ATTRIBFT.LLL in same folder as FATDEL.G4B
+ Switch /LFN with ATTRIBFT.LLL will suppress 'ATTRIBFT.LLL found...' message
 Grub4dos for UEFI: compatible, but soon 'Out of malloc memory' errors
 Found not compatible with Grub4Dos 0.4.5b / Grub4Dos 0.4.5c
 Deleting can be stopped by pressing Escape (not on Grub4dos for UEFI)
@@ -58,6 +59,8 @@ Example FATDEL.G4B (hd0,0)/SUBDIR/ /s
 Example FATDEL.G4B (hd0,0)/SUBDIR/*.* /s /t
 Example FATDEL.G4B (rd)/SOMEDIR/FILENAME.EXT
 Example FATDEL.G4B (fd0)/SOMEDIR/FILE*.EX* /s
+Example FATDEL.G4B (hd0,0)/SOMEDIR/FILE.*
+Example FATDEL.G4B (hd0,0)/SOMEDIR/*.EXT
 Example FATDEL.G4B (fd0)/IO.SYS
 Example FATDEL.G4B (fd0)/IO.SYS /r
 Example FATDEL.G4B (fd0)/SOMEDIR/ /a:-drsh /s
@@ -72,6 +75,10 @@ Concept of 'Loosely Linked Library' is an idea of Wonko the Sane (Jaclaz)
 More information and download: https://github.com/deomsh/ATTRIBFT.LLL  
 
 ### HISTORY
+Version 0.4.3  
+HELP: Use of /LFN with ATTRIBFT.LLL suppress echo for autoswitch  
+BUGFIX: Error message with NAME.* or NAME.EX*  
+
 Version 0.4.2  
 NEW: echo for autoswitch to /LFN  
 BUGFIX: Error message without /[-]LFN if ATTRIBFT.LLL not exists in same directory  
